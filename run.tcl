@@ -94,7 +94,8 @@ syn_map
 
 
 15. The following command generates a LEC dofile for logic verification:
-write_hdl -lec > ${_OUTPUTS_PATH}/${DESIGN}_intermediate.v
+write_hdl -lec > ${_OUTPUTS_PATH}/${DESIGN}_intermediate_with_lec.v
+write_hdl  > ${_OUTPUTS_PATH}/${DESIGN}_intermediate.v
 write_do_lec -revised_design
 ${_OUTPUTS_PATH}/${DESIGN}_intermediate.v -logfile
 ${_LOG_PATH}/rtl2intermediate.lec.log >
@@ -103,6 +104,7 @@ ${_OUTPUTS_PATH}/rtl2intermediate.lec.do
 16. The following command executes gate level optimization:
 syn_opt
 17. After synthesis , the following reports are generated using command ‘report’:
+write_hdl >${_OUTPUTS_PATH}/${DESIGN}.v
 report qor > $_REPORTS_PATH/${DESIGN}_qor.rpt
 report area > $_REPORTS_PATH/${DESIGN}_area.rpt
 report datapath >$_REPORTS_PATH/${DESIGN}_datapath_incr.rpt
