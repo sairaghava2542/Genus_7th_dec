@@ -103,30 +103,33 @@ ${_OUTPUTS_PATH}/rtl2intermediate.lec.do
 16. The following command executes gate level optimization:
 syn_opt
 17. After synthesis , the following reports are generated using command ‘report’:
-report
-report
-report
-report
-report
-qor > $_REPORTS_PATH/${DESIGN}_qor.rpt
-area > $_REPORTS_PATH/${DESIGN}_area.rpt
-datapath >$_REPORTS_PATH/${DESIGN}_datapath_incr.rpt
-messages > $_REPORTS_PATH/${DESIGN}_messages.rpt
-gates > $_REPORTS_PATH/${DESIGN}_gates.rpt
-The reports are written to the $_REPORTS_PATH directory. It will contain all the
-area/timing/qor/gates/power reports. Review the directory and open the
-QOR report to get a summary of the results.
-18. The following commands write out the database after ‘syn_generic’, ‘syn_map’, and
-‘syn_opt’:
+report qor > $_REPORTS_PATH/${DESIGN}_qor.rpt
+report area > $_REPORTS_PATH/${DESIGN}_area.rpt
+report datapath >$_REPORTS_PATH/${DESIGN}_datapath_incr.rpt
+report messages > $_REPORTS_PATH/${DESIGN}_messages.rpt
+report gates > $_REPORTS_PATH/${DESIGN}_gates.rpt 
+
+
+
+
+
+#The reports are written to the $_REPORTS_PATH directory. It will contain all the#
+#area/timing/qor/gates/power reports. Review the directory and open the
+# QOR report to get a summary of the results.
+
+# 18. The following commands write out the database after ‘syn_generic’, ‘syn_map’, and
+ # ‘syn_opt’:
 write_db -to_file ${DESIGN}_generic.db
 write_db -to_file ${DESIGN}_map.db
 write_db -to_file ${DESIGN}_incr.db
 
-19. The following commands save a snapshot of the design and dump the sdc file from Genus.
+#  19. The following commands save a snapshot of the design and dump the sdc file from Genus.
 To restore design you will have to source the *rc_setup.tcl which is written as part of
 write_design command.
 write_design -basename ${_OUTPUTS_PATH}/${DESIGN}_m
 write_sdc > ${_OUTPUTS_PATH}/${DESIGN}_m.sdc
+
+
 20. The following command performs the second logical verification between the synthesized
 netlist (after global mapping) and the synthesized netlist (after incremental optimization):
 write_do_lec -golden_design
