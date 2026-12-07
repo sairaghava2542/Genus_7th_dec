@@ -68,9 +68,10 @@ read_sdc ../Constraints/dtmf_recvr_core_gate.sdc
 report timing -lint
 
 
-The following commands create user cost groups. If clocks are defined by reading in sdc
-constraints then cost groups are automatically created for each of these clocks and path
-grouped into these groups.
+#The following commands create user cost groups. If clocks are defined by reading in sdc
+#constraints then cost groups are automatically created for each of these clocks and path
+#grouped into these groups.
+
 if {[llength [all::all_seqs]] > 0} {
 define_cost_group -name I2C -design $DESIGN
 define_cost_group -name C2O -design $DESIGN
