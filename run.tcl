@@ -105,6 +105,9 @@ ${_OUTPUTS_PATH}/rtl2intermediate.lec.do
 syn_opt
 17. After synthesis , the following reports are generated using command ‘report’:
 write_hdl >${_OUTPUTS_PATH}/${DESIGN}.v
+
+write_script > ${_OUTPUTS_PATH}/${DESIGN}.script
+
 report qor > $_REPORTS_PATH/${DESIGN}_qor.rpt
 report area > $_REPORTS_PATH/${DESIGN}_area.rpt
 report datapath >$_REPORTS_PATH/${DESIGN}_datapath_incr.rpt
